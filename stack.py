@@ -163,7 +163,7 @@ def build(name):
                 Type="Task",
                 Resource="arn:aws:states:::sns:publish",
                 Parameters={"TopicArn": ref("Alerts"), "Message.$": "$.id"},
-                ResultPath=None,
+                ResultPath="$.notification",
                 Next="Done",
             ),
             "Done": dict(Type="Succeed"),
