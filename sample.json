@@ -1,0 +1,440 @@
+{
+  "run": "15c065",
+  "cases": [
+    {
+      "label": "Synchronous",
+      "order": {
+        "id": "15c065-sync",
+        "order": "OP-1042",
+        "segment": "Plus",
+        "value": 850,
+        "reason": "My package is ten days late. Cancel it today.",
+        "mode": "sync",
+        "retry": false
+      },
+      "status": 200,
+      "ms": 2951,
+      "body": {
+        "id": "15c065-sync",
+        "state": "CLASSIFIED",
+        "priority": "HIGH",
+        "category": "DELIVERY_DELAY",
+        "sentiment": "NEGATIVE",
+        "action": "Cancel the order immediately due to delivery delay.",
+        "version": "1",
+        "release": "v1",
+        "tokens": 118,
+        "model_ms": 535,
+        "request": "8350e9f0-b95b-4222-a922-57fe5d9e30a0"
+      },
+      "result": {
+        "action": "Cancel the order immediately due to delivery delay.",
+        "category": "DELIVERY_DELAY",
+        "id": "15c065-sync",
+        "model_ms": 535,
+        "priority": "HIGH",
+        "release": "v1",
+        "request": "8350e9f0-b95b-4222-a922-57fe5d9e30a0",
+        "sentiment": "NEGATIVE",
+        "state": "CLASSIFIED",
+        "tokens": 118,
+        "version": "1"
+      },
+      "processing_ms": 1828
+    },
+    {
+      "label": "Async receipt",
+      "order": {
+        "id": "15c065-async",
+        "order": "OP-1042",
+        "segment": "Plus",
+        "value": 850,
+        "reason": "My package is ten days late. Cancel it today.",
+        "mode": "async",
+        "retry": false
+      },
+      "status": 202,
+      "ms": 221,
+      "body": {
+        "state": "ACCEPTED",
+        "event": "99dea4fc-3830-2f3c-9867-e7d22a567f71",
+        "id": "15c065-async"
+      },
+      "result": {
+        "action": "Cancel the order immediately due to delivery delay.",
+        "category": "DELIVERY_DELAY",
+        "id": "15c065-async",
+        "model_ms": 414,
+        "priority": "HIGH",
+        "release": "v1",
+        "request": "a8c55ac5-c938-499c-a4ca-cd6e69443e55",
+        "sentiment": "NEGATIVE",
+        "state": "CLASSIFIED",
+        "tokens": 121,
+        "version": "1"
+      },
+      "processing_ms": 917
+    },
+    {
+      "label": "Duplicate",
+      "order": {
+        "id": "15c065-async",
+        "order": "OP-1042",
+        "segment": "Plus",
+        "value": 850,
+        "reason": "My package is ten days late. Cancel it today.",
+        "mode": "async",
+        "retry": false
+      },
+      "status": 200,
+      "ms": 128,
+      "body": {
+        "state": "DUPLICATE",
+        "original": "CLASSIFIED",
+        "id": "15c065-async"
+      }
+    },
+    {
+      "label": "Conflict",
+      "order": {
+        "id": "15c065-async",
+        "order": "OP-1042",
+        "segment": "Plus",
+        "value": 999,
+        "reason": "My package is ten days late. Cancel it today.",
+        "mode": "async",
+        "retry": false
+      },
+      "status": 409,
+      "ms": 119,
+      "body": {
+        "state": "ID_CONFLICT"
+      }
+    },
+    {
+      "label": "Invalid signature",
+      "order": {
+        "id": "15c065-bad",
+        "order": "OP-1051",
+        "segment": "Standard",
+        "value": 80,
+        "reason": "I found a lower price elsewhere. Please cancel my order.",
+        "mode": "async",
+        "retry": false
+      },
+      "status": 403,
+      "ms": 35,
+      "body": {
+        "state": "INVALID_SIGNATURE"
+      }
+    },
+    {
+      "label": "Invalid payload",
+      "order": {
+        "id": "15c065-price",
+        "order": "OP-1051",
+        "segment": "Standard",
+        "value": 80,
+        "reason": "",
+        "mode": "async",
+        "retry": false
+      },
+      "status": 400,
+      "ms": 42,
+      "body": {
+        "state": "INVALID_PAYLOAD"
+      }
+    },
+    {
+      "label": "Standard",
+      "order": {
+        "id": "15c065-price",
+        "order": "OP-1051",
+        "segment": "Standard",
+        "value": 80,
+        "reason": "I found a lower price elsewhere. Please cancel my order.",
+        "mode": "async",
+        "retry": false
+      },
+      "status": 202,
+      "ms": 163,
+      "body": {
+        "state": "ACCEPTED",
+        "event": "b90cee24-2e1f-64c0-b0d1-23f0d4de8344",
+        "id": "15c065-price"
+      },
+      "result": {
+        "action": "Process cancellation and consider offering a discount to retain the customer.",
+        "category": "PRICE",
+        "id": "15c065-price",
+        "model_ms": 432,
+        "priority": "STANDARD",
+        "release": "v1",
+        "request": "a8755395-6d3e-4be4-b2d8-3d9c1a1c63bb",
+        "sentiment": "NEGATIVE",
+        "state": "CLASSIFIED",
+        "tokens": 126,
+        "version": "1"
+      },
+      "processing_ms": 894
+    },
+    {
+      "label": "Retry",
+      "order": {
+        "id": "15c065-retry",
+        "order": "OP-1051",
+        "segment": "Standard",
+        "value": 80,
+        "reason": "I found a lower price elsewhere. Please cancel my order.",
+        "mode": "async",
+        "retry": true
+      },
+      "status": 202,
+      "ms": 167,
+      "body": {
+        "state": "ACCEPTED",
+        "event": "6c992915-8c21-13bd-1451-11a176533010",
+        "id": "15c065-retry"
+      },
+      "result": {
+        "action": "Process cancellation",
+        "category": "PRICE",
+        "id": "15c065-retry",
+        "model_ms": 426,
+        "priority": "STANDARD",
+        "release": "v1",
+        "request": "a5af8d21-dd95-4931-9978-b50a695c03cb",
+        "sentiment": "NEGATIVE",
+        "state": "CLASSIFIED",
+        "tokens": 110,
+        "version": "1"
+      },
+      "processing_ms": 3081
+    }
+  ],
+  "burst": [
+    200,
+    200,
+    200,
+    200,
+    429,
+    200,
+    200,
+    429,
+    429,
+    429,
+    429,
+    429
+  ],
+  "canary": {
+    "stable": "1",
+    "candidate": "2",
+    "probes": [
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v2",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v2",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1",
+      "v1"
+    ]
+  },
+  "comparison": [
+    {
+      "id": "7f669043af7f8056",
+      "state": "CLASSIFIED",
+      "priority": "HIGH",
+      "category": "DELIVERY_DELAY",
+      "sentiment": "NEGATIVE",
+      "action": "Cancel the order immediately due to delivery delay.",
+      "version": "1",
+      "release": "v1",
+      "tokens": 117,
+      "model_ms": 443,
+      "request": "84495b0f-5a89-4321-b240-b8e4de9f3760"
+    },
+    {
+      "id": "ae4c0655a58ded61",
+      "state": "CLASSIFIED",
+      "priority": "HIGH",
+      "category": "DELIVERY_DELAY",
+      "sentiment": "NEGATIVE",
+      "action": "Immediately cancel the order due to the delivery delay.",
+      "version": "2",
+      "release": "v2",
+      "tokens": 110,
+      "model_ms": 403,
+      "request": "e54589c6-b0e6-4b4a-8674-352243ef2f60"
+    }
+  ],
+  "rollback": "v1",
+  "flows": [
+    {
+      "id": "15c065-retry",
+      "execution": "6c992915-8c21-13bd-1451-11a176533010_0cd0ea5a-86c6-c249-d61c-3d713445c39a",
+      "status": "SUCCEEDED",
+      "ms": 2924,
+      "events": [
+        "ExecutionStarted",
+        "TaskStateEntered",
+        "LambdaFunctionScheduled",
+        "LambdaFunctionStarted",
+        "LambdaFunctionFailed",
+        "LambdaFunctionScheduled",
+        "LambdaFunctionStarted",
+        "LambdaFunctionSucceeded",
+        "TaskStateExited",
+        "ChoiceStateEntered",
+        "ChoiceStateExited",
+        "SucceedStateEntered",
+        "SucceedStateExited",
+        "ExecutionSucceeded"
+      ],
+      "states": [
+        "Classify",
+        "Priority",
+        "Done"
+      ]
+    },
+    {
+      "id": "15c065-price",
+      "execution": "b90cee24-2e1f-64c0-b0d1-23f0d4de8344_ba0eb2ba-193c-6937-ce52-50977b23357b",
+      "status": "SUCCEEDED",
+      "ms": 688,
+      "events": [
+        "ExecutionStarted",
+        "TaskStateEntered",
+        "LambdaFunctionScheduled",
+        "LambdaFunctionStarted",
+        "LambdaFunctionSucceeded",
+        "TaskStateExited",
+        "ChoiceStateEntered",
+        "ChoiceStateExited",
+        "SucceedStateEntered",
+        "SucceedStateExited",
+        "ExecutionSucceeded"
+      ],
+      "states": [
+        "Classify",
+        "Priority",
+        "Done"
+      ]
+    },
+    {
+      "id": "15c065-async",
+      "execution": "99dea4fc-3830-2f3c-9867-e7d22a567f71_4a372545-67e8-4c1c-45d3-920ebcf849a4",
+      "status": "SUCCEEDED",
+      "ms": 886,
+      "events": [
+        "ExecutionStarted",
+        "TaskStateEntered",
+        "LambdaFunctionScheduled",
+        "LambdaFunctionStarted",
+        "LambdaFunctionSucceeded",
+        "TaskStateExited",
+        "ChoiceStateEntered",
+        "ChoiceStateExited",
+        "TaskStateEntered",
+        "TaskScheduled",
+        "TaskStarted",
+        "TaskSucceeded",
+        "TaskStateExited",
+        "SucceedStateEntered",
+        "SucceedStateExited",
+        "ExecutionSucceeded"
+      ],
+      "states": [
+        "Classify",
+        "Priority",
+        "Notify",
+        "Done"
+      ]
+    }
+  ],
+  "alerts": [
+    "15c065-async"
+  ],
+  "logs": [
+    {
+      "id": "15c065-sync",
+      "state": "CLASSIFIED",
+      "priority": "HIGH",
+      "category": "DELIVERY_DELAY",
+      "sentiment": "NEGATIVE",
+      "version": "1",
+      "release": "v1",
+      "tokens": 118,
+      "model_ms": 535,
+      "request": "8350e9f0-b95b-4222-a922-57fe5d9e30a0"
+    },
+    {
+      "id": "15c065-async",
+      "state": "CLASSIFIED",
+      "priority": "HIGH",
+      "category": "DELIVERY_DELAY",
+      "sentiment": "NEGATIVE",
+      "version": "1",
+      "release": "v1",
+      "tokens": 121,
+      "model_ms": 414,
+      "request": "a8c55ac5-c938-499c-a4ca-cd6e69443e55"
+    },
+    {
+      "id": "15c065-price",
+      "state": "CLASSIFIED",
+      "priority": "STANDARD",
+      "category": "PRICE",
+      "sentiment": "NEGATIVE",
+      "version": "1",
+      "release": "v1",
+      "tokens": 126,
+      "model_ms": 432,
+      "request": "a8755395-6d3e-4be4-b2d8-3d9c1a1c63bb"
+    },
+    {
+      "id": "15c065-retry",
+      "state": "CLASSIFIED",
+      "priority": "STANDARD",
+      "category": "PRICE",
+      "sentiment": "NEGATIVE",
+      "version": "1",
+      "release": "v1",
+      "tokens": 110,
+      "model_ms": 426,
+      "request": "a5af8d21-dd95-4931-9978-b50a695c03cb"
+    }
+  ]
+}

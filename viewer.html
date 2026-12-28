@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrderPulse</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#162d44;font:21px/1.42 -apple-system,Arial,sans-serif}
+header{height:76px;background:#172947;color:white;display:flex;align-items:center;gap:30px;padding:0 38px;font-size:18px}
+header b{font-size:28px}header i{color:#ffae41;font-style:normal}header span{margin-left:auto;color:#b5eae4}
+nav{float:left;width:307px;background:white;height:calc(100vh - 76px);overflow:auto;border-right:1px solid #d6dfe8;padding:5px 13px}
+a{color:#096960;text-decoration:none;font-weight:600}nav a{display:block;padding:4px 12px;color:#345067;font-size:16px;border-radius:6px}nav a.on,nav a:hover{background:#d7f2ed;color:#075d57}
+h4,small,h3,th{text-transform:uppercase;letter-spacing:1.6px;font-size:15px;font-weight:700;color:#486279}h4{margin:12px 12px 4px;font-size:13px}
+main{margin-left:307px;padding:32px 3%}h1{font-size:41px;line-height:1.18;margin:10px 0}p{color:#486279;margin:0 0 26px}small{color:#06786d}
+section,table{background:white;border:1px solid #d7e1ea;border-radius:12px;overflow:hidden;margin-bottom:17px;width:100%}table{border-spacing:0;font-size:19px}td,th{padding:14px;text-align:left;border-bottom:1px solid #e2eaf1}th{background:#e8eef5}tr:last-child td{border:none}
+section{padding:21px 25px;overflow-wrap:anywhere}h3{margin:0 0 14px}strong{display:inline-block;font-size:16px;padding:4px 12px;border-radius:7px}.ok{background:#dcf5ed;color:#006156}.warn{background:#ffeed6;color:#90420c}
+.pair{display:grid;grid-template-columns:1fr 1.18fr;gap:20px}.pair>div{min-width:0}.fact{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding:9px 0;border-top:1px solid #e2eaf1;font-size:18px}.fact span{color:#516b80}pre{background:#172947;color:#b5f2e8;padding:22px;border-radius:9px;font:19px/1.55 Menlo,monospace;margin:0;white-space:pre-wrap}
+footer{display:flex;justify-content:space-between;font-size:17px;padding:8px 0} @media(max-width:1100px){nav{float:none;width:auto;height:150px}main{margin:0}.pair{display:block}main{overflow:auto}header{font-size:13px}}
+</style>
+<header><b><i>◈</i> OrderPulse</b> Amazon Bedrock &nbsp; / &nbsp; Event operations <span>● &nbsp; Offline replay &nbsp; · &nbsp; us-east-1</span></header>
+<nav><!--nav--></nav><main><!--body--><footer><a id="prev">← Previous</a><a id="next">Next →</a></footer></main>
+<script>
+function render(){
+const pages=document.querySelectorAll('article'),n=Math.min(pages.length,Math.max(1,parseInt(location.hash.slice(1))||1));
+pages.forEach((e,i)=>e.hidden=i+1!==n);
+document.querySelectorAll('nav a').forEach((a,i)=>a.classList.toggle('on',i+1===n));
+document.querySelector('#prev').href='#'+(n===1?pages.length:n-1);
+document.querySelector('#next').href='#'+(n===pages.length?1:n+1);
+document.title=pages[n-1].querySelector('h1').textContent;scrollTo(0,0)
+}
+onhashchange=render;render()
+</script></html>
