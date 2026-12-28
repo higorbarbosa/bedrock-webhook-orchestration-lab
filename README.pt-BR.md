@@ -1,4 +1,4 @@
-# Microsserviços de IA generativa orientados a eventos com Amazon API Gateway, EventBridge e Amazon Bedrock
+# Hands-on | Microsserviços de IA generativa orientados a eventos com Amazon API Gateway, EventBridge e Amazon Bedrock
 
 [English](README.md) · **OrderPulse** · AIP-C01 · Task 2.3 · Skill 2.3.2
 

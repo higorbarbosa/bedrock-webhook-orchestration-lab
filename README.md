@@ -1,4 +1,4 @@
-# Event-driven GenAI microservices with Amazon API Gateway, EventBridge and Amazon Bedrock
+# Hands-on | Event-driven GenAI microservices with Amazon API Gateway, EventBridge and Amazon Bedrock
 
 [Português (Brasil)](README.pt-BR.md) · **OrderPulse** · AIP-C01 · Task 2.3 · Skill 2.3.2
 
