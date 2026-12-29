@@ -4,9 +4,13 @@
 
 Adding AI to an existing application often starts with a decision about timing. Which part of the work does the user need to see right away, and which part can finish in the background?
 
-Imagine an online store that already accepts cancellation requests. Support wants to know why people leave and which orders deserve attention first. A shopper who has waited ten days for a delivery just wants confirmation that the store received the request.
+## Meet OrderPulse
 
-In **OrderPulse**, we send the same complaint through two paths. One waits for Amazon Nova Micro to classify it. The other returns a receipt while a workflow handles triage. We’ll deliberately resend the webhook, trigger a failure and try a second prompt on a new Lambda version. All orders are fictional. No order is actually canceled.
+OrderPulse helps an online store triage cancellation requests. It identifies why a customer wants to cancel and helps support staff decide which cases to review first.
+
+After waiting ten days for a delivery, a shopper wants confirmation that the store received the cancellation request. Should they also have to wait for the model to classify it?
+
+We’ll send the same complaint through two routes. One waits for Nova Micro to classify it. The other returns a receipt while processing continues in the background. We’ll also replay the webhook and simulate a failure. No real orders are canceled.During deployment, we’ll also test a revised prompt in a new Lambda version.
 
 ![The local dashboard replays a real AWS run.](images/shot1.png)
 
@@ -68,7 +72,9 @@ flowchart LR
 ├─ 📄 [`worker.py`](worker.py) — processes events<br>
 └─ 📄 [`stack.py`](stack.py) — defines the integration
 
-☁️ **What gets created** · `lab.py deploy` — API Gateway and Lambda receive orders. EventBridge routes events, SQS buffers work, Step Functions coordinates processing and DynamoDB tracks orders.
+☁️ **What will we create on AWS?**
+
+Deployment starts with `lab.py deploy`. API Gateway and Lambda receive orders. EventBridge routes events, SQS buffers work, Step Functions coordinates processing and DynamoDB tracks orders.
 
 Sign in to the AWS console, select **N. Virginia**, open **CloudShell** from the top bar and wait for the prompt. Run the commands below in the same terminal.
 

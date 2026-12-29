@@ -4,9 +4,15 @@
 
 Ao integrar IA a um sistema que já está em produção, uma das primeiras decisões é separar o que precisa aparecer na tela na hora do que pode acontecer em segundo plano.
 
-Imagine uma loja virtual que já recebe pedidos de cancelamento. A equipe de atendimento quer entender os motivos e saber por onde começar a análise. Já o cliente, depois de dez dias de atraso na entrega, quer saber se a loja recebeu a solicitação.
+## Conhecendo o OrderPulse
 
-No **OrderPulse**, vamos enviar a mesma reclamação por dois caminhos. No primeiro, a aplicação espera o Amazon Nova Micro classificar o texto. No segundo, ela recebe um protocolo e a triagem segue em segundo plano. Depois vamos repetir o webhook, provocar uma falha e testar outro prompt em uma nova versão da função Lambda. Todos os pedidos são fictícios e nenhum cancelamento é efetivado.
+O OrderPulse é uma aplicação de triagem para uma loja virtual. Quando um cliente pede o cancelamento de um pedido, ela identifica o motivo da reclamação e ajuda a equipe a decidir quais casos merecem atenção primeiro.
+
+Quem já esperou dez dias por uma entrega quer uma confirmação de que a loja recebeu o pedido de cancelamento. Precisa esperar também pela análise do modelo?
+
+Vamos enviar a mesma reclamação por duas rotas. Uma espera pela classificação do Nova Micro. A outra confirma o recebimento e continua em segundo plano. Também vamos repetir o webhook e simular uma falha. Nenhum pedido real será cancelado.
+
+Depois, vamos testar uma mudança no prompt ao publicar uma nova versão da função Lambda.
 
 ![O painel local reproduz os dados de uma execução real na AWS.](images/shot1.png)
 
@@ -68,7 +74,9 @@ flowchart LR
 ├─ 📄 [`worker.py`](worker.py) — processa eventos<br>
 └─ 📄 [`stack.py`](stack.py) — define a integração
 
-☁️ **O que será criado** · `lab.py deploy` — API Gateway e Lambda recebem pedidos. O EventBridge distribui eventos, o SQS absorve picos, o Step Functions coordena o processamento e o DynamoDB acompanha pedidos.
+☁️ **O que vamos criar na AWS?**
+
+A implantação começa com `lab.py deploy`. API Gateway e Lambda recebem pedidos. O EventBridge distribui eventos, o SQS absorve picos, o Step Functions coordena o processamento e o DynamoDB acompanha pedidos.
 
 Entre no console da AWS, selecione **N. Virginia**, abra o **CloudShell** na barra superior e aguarde o terminal. Execute os comandos abaixo na mesma sessão.
 
