@@ -61,11 +61,26 @@ flowchart LR
 
 ### 1. Deploy the integration
 
+#### Explore the project
+
+📂 **bedrock-webhook-orchestration-lab/**<br>
+├─ 📄 [`receiver.py`](receiver.py) — accepts webhooks<br>
+├─ 📄 [`worker.py`](worker.py) — processes events<br>
+└─ 📄 [`stack.py`](stack.py) — defines the integration
+
+☁️ **What gets created** · `lab.py deploy` — API Gateway and Lambda receive orders. EventBridge routes events, SQS buffers work, Step Functions coordinates processing and DynamoDB tracks orders.
+
 Sign in to the AWS console, select **N. Virginia**, open **CloudShell** from the top bar and wait for the prompt. Run the commands below in the same terminal.
 
 ```bash
 git clone https://github.com/higorbarbosa/bedrock-webhook-orchestration-lab.git op232
 cd op232
+ls -1
+```
+
+Check that the listing includes `receiver.py`. If it’s missing, check your directory with `pwd` before continuing.
+
+```bash
 python3 -u lab.py deploy
 ```
 

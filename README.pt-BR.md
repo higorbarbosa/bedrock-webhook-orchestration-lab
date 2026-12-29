@@ -61,11 +61,26 @@ flowchart LR
 
 ### 1. Implante a integração
 
+#### Conhecendo a estrutura do projeto
+
+📂 **bedrock-webhook-orchestration-lab/**<br>
+├─ 📄 [`receiver.py`](receiver.py) — recebe webhooks<br>
+├─ 📄 [`worker.py`](worker.py) — processa eventos<br>
+└─ 📄 [`stack.py`](stack.py) — define a integração
+
+☁️ **O que será criado** · `lab.py deploy` — API Gateway e Lambda recebem pedidos. O EventBridge distribui eventos, o SQS absorve picos, o Step Functions coordena o processamento e o DynamoDB acompanha pedidos.
+
 Entre no console da AWS, selecione **N. Virginia**, abra o **CloudShell** na barra superior e aguarde o terminal. Execute os comandos abaixo na mesma sessão.
 
 ```bash
 git clone https://github.com/higorbarbosa/bedrock-webhook-orchestration-lab.git op232
 cd op232
+ls -1
+```
+
+Confira se a listagem inclui `receiver.py`. Se faltar, confira a pasta com `pwd` antes de continuar.
+
+```bash
 python3 -u lab.py deploy
 ```
 
